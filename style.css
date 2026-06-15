@@ -1,0 +1,768 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & RESET (Kunci Konsistensi Bingkai & Warna)
+   ========================================================================== */
+:root {
+    /* Standar Bingkai Global */
+    --global-border-width: 1px;
+    --global-border-color: #ffd6e8;
+    --global-border-radius: 16px; /* Gaya kiyoo.id yang clean & modern */
+    
+    /* Standar Warna */
+    --pink-primary: #ff6ba6;
+    --pink-hover: #ff5a9a;
+    --pink-bg-light: #fff0f7;
+    --text-main: #666666;
+    --text-muted: #7a6a7f;
+}
+
+body {
+    font-family:
+        "Segoe UI Emoji",
+        "Apple Color Emoji",
+        "Noto Color Emoji",
+        "Poppins",
+        sans-serif;
+    background: linear-gradient(180deg, #fff5f8 0%, #f3e8ff 50%, #fff0f5 100%) !important;
+    background-attachment: fixed; 
+    position: relative; /* Penting agar container absolute mengacu pada body */
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    
+}
+
+/* ==========================================================================
+   2. ATURAN STRUKTUR SECTIONS (Dinding Luar Area)
+   ========================================================================== */
+/* Khusus kalender dan terms, luarannya dibuat transparan agar card putih di dalamnya terlihat mengapung */
+.calendar-section,
+.terms-section {
+    background: transparent !important; 
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Luaran area form, produk, dan payment tetap mempertahankan background bawaan */
+.form-section-wrapper,
+.product-section-wrapper,
+.payment-section {
+    background: transparent;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   3. STRUKTUR CARD PUTIH UTAMA (SEMUA KOMPONEN TETAP PAKAI CARD)
+   ========================================================================== */
+/* Semua bagian ini dikunci menjadi Card Putih Solid berbayang estetis */
+.calendar-card,
+.terms-card,
+.form-section,
+.product-section,
+.cart-section,
+.payment-card,
+.payment-popup {
+    background: #ffffff !important; /* Menjamin tetap berwujud Card Putih */
+    border: var(--global-border-width) solid var(--global-border-color);
+    border-radius: var(--global-border-radius);
+    box-shadow: 0 10px 30px rgba(255, 182, 193, 0.15); 
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Penyesuaian dimensi space masing-masing Card */
+.calendar-card,
+.terms-card {
+    max-width: 900px;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.form-section,
+.product-section {
+    width: 95%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px;
+}
+
+.cart-section {
+    width: 95%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    overflow: hidden;
+}
+
+.payment-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   4. HERO SECTION
+   ========================================================================== */
+.hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    background: transparent;
+}
+
+.hero h1 {
+    color: var(--pink-primary);
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--text-muted);
+}
+
+.logo {
+    width: 200px;              /* Ukuran bulat proporsional */
+    height: 200px;             /* Wajib sama dengan width agar bulat sempurna */
+    max-width: 80%;
+    display: block;
+    margin: 0 auto 20px;
+    
+    /* Membuat Logo Menjadi Bulat Sempurna */
+    border-radius: 50%;        
+    object-fit: cover;         /* Menjaga gambar di dalam lingkaran tidak gepeng */
+    box-shadow: 0 8px 25px rgba(255, 107, 166, 0.2); /* Sentuhan bayangan pink lembut */
+    border: 2px solid var(--global-border-color);
+
+    /* Efek Gerakan Mengambang Naik-Turun Lembut */
+    animation: floatMagic 4s ease-in-out infinite; 
+}
+
+/* Formula Gerakan Mengambang (Naik-Turun) */
+@keyframes floatMagic {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-12px); /* Logonya naik ke atas 12 pixel */
+    }
+    100% {
+        transform: translateY(0px); /* Kembali ke posisi semula */
+    }
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+/* ==========================================================================
+   5. KALENDER EVENT & TABEL STYLE
+   ========================================================================== */
+.calendar-card h2 {
+    color: var(--pink-primary);
+    margin-bottom: 10px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 25px;
+    border-radius: 12px;
+    border: 1px solid #ffd6e8;
+    background: #ffffff;
+}
+
+.event-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+}
+
+.event-table th {
+    background-color: #fff0f5;
+    color: var(--pink-primary);
+    padding: 15px;
+    font-weight: 600;
+    border-bottom: 2px solid #ffd6e8;
+}
+
+.event-table td {
+    padding: 15px;
+    border-bottom: 1px solid #fff0f5;
+    color: #444;
+}
+
+.event-table tr:hover {
+    background-color: #fff9fb;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-badge.open { background-color: #e8f8f5; color: #2ecc71; }
+.status-badge.upcoming { background-color: #fef9e7; color: #f39c12; }
+.status-badge.closed { background-color: #f2f4f4; color: #95a5a6; }
+
+/* ==========================================================================
+   6. TERMS & CONDITIONS LIST STYLE
+   ========================================================================== */
+.payment-card h2,
+.terms-card h2 {
+    text-align: center;
+    color: var(--pink-primary);
+}
+
+.terms-card ol {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.terms-card li {
+    text-align: left;
+    line-height: 1.6;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    padding-left: 5px;
+}
+
+/* ==========================================================================
+   7. INPUT & FORM ELEMENTS
+   ========================================================================== */
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: var(--global-border-width) solid #ffc4dd;
+    border-radius: var(--global-border-radius);
+    box-sizing: border-box;
+}
+
+.upload-container {
+    margin-top: 15px;
+}
+
+.upload-btn {
+    display: inline-block;
+    background: var(--pink-bg-light);
+    color: var(--pink-primary);
+    border: 2px dashed #ffb6d4;
+    border-radius: var(--global-border-radius);
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.upload-btn:hover {
+    background: #ffe4f1;
+}
+
+#previewContainer {
+    margin-top: 15px;
+}
+
+#previewImage {
+    display: none;
+    max-width: 250px;
+    border-radius: 20px;
+    border: 2px solid #ffd8ea;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.qris-img {
+    width: 280px;
+    max-width: 100%;
+    margin: 20px auto;
+    border: var(--global-border-width) solid var(--global-border-color);
+    border-radius: var(--global-border-radius);
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   8. KARTU KATEGORI PRODUK (GRID)
+   ========================================================================== */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #ffffff;
+    border: var(--global-border-width) solid var(--global-border-color);
+    border-radius: var(--global-border-radius);
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 107, 166, 0.12);
+    border-color: #ffb6d4;
+}
+
+.card h3 {
+    color: var(--pink-primary);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.price {
+    color: var(--pink-primary);
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* ==========================================================================
+   9. KOTAK INFORMASI / KOMPONEN KECIL
+   ========================================================================== */
+.event-box,
+.note-box,
+.thanks-box,
+.cart-item {
+    border: var(--global-border-width) solid var(--global-border-color);
+    border-radius: var(--global-border-radius);
+    background: var(--pink-bg-light);
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.event-box {
+    background: white;
+    width: 300px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
+}
+
+.note-box,
+.thanks-box {
+    color: var(--pink-primary);
+    font-weight: 500;
+    text-align: center;
+}
+
+.thanks-box {
+    margin-top: 30px;
+    font-weight: 600;
+    padding: 18px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    background: #fff7fb;
+}
+
+.cart-item div {
+    flex: 1;
+    min-width: 200px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.cart-item button {
+    flex-shrink: 0;
+    border: none;
+    background: var(--pink-primary);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   10. TOMBOL UTAMA (BUTTONS)
+   ========================================================================== */
+.btn-order,
+.btn-snk,
+.card button,
+.confirm-payment-btn,
+.checkout-btn {
+    border-radius: var(--global-border-radius);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.btn-order {
+    background: var(--pink-primary);
+    color: white;
+    padding: 18px 40px;
+    font-size: 18px;
+    border: none;
+    box-shadow: 0 8px 20px rgba(255,107,166,0.25);
+}
+
+.btn-order:hover {
+    transform: translateY(-3px);
+    background: var(--pink-hover);
+}
+
+.btn-snk {
+    background: white;
+    color: var(--pink-primary);
+    padding: 18px 40px;
+    font-size: 18px;
+    border: 2px solid #ffd0e2;
+}
+
+.btn-snk:hover {
+    background: var(--pink-bg-light);
+    transform: translateY(-3px);
+}
+
+.card button {
+    background: var(--pink-primary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin-top: 15px;
+}
+
+.card button:hover {
+    background: var(--pink-hover);
+    transform: translateY(-2px);
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 16px;
+}
+
+.checkout-btn:hover {
+    opacity: 0.9;
+}
+
+.confirm-payment-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: var(--pink-primary);
+    color: white;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   11. SYSTEM POP-UP MODAL (QRIS & INVOICE)
+   ========================================================================== */
+.payment-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.payment-popup {
+    padding: 30px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    margin: auto;
+}
+
+.download-qris-btn {
+    display: inline-block;
+    background: #fff;
+    color: var(--pink-primary);
+    border: 1px solid var(--global-border-color);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--global-border-radius);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 182, 193, 0.1);
+}
+
+.download-qris-btn:hover {
+    background: var(--pink-bg-light);
+    transform: translateY(-2px);
+    border-color: #ffb6d4;
+}
+
+.close-popup-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #fff0f7;
+    color: var(--pink-primary);
+    border: 1px solid var(--global-border-color);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    transition: all 0.2s ease;
+    z-index: 10000;
+}
+
+.close-popup-btn:hover {
+    background: var(--pink-primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+.payment-total {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.payment-total span {
+    display: block;
+    color: #ff66a3;
+    margin-top: 8px;
+}
+
+/* ==========================================================================
+   12. MAIN FOOTER STYLE (DISEMPURNAKAN AGAR LEBIH PADAT)
+   ========================================================================== */
+.main-footer {
+    width: 100%;
+    padding: 30px 20px 20px; /* Padding atas dikurangi dari 50px jadi 30px */
+    background: transparent;
+    text-align: center;
+    box-sizing: border-box;
+    margin-top: 30px;      /* Margin atas dikurangi dari 60px jadi 30px */
+}
+
+.footer-content {
+    max-width: 600px;
+    margin: 0 auto;
+    border-top: 1px dashed var(--global-border-color);
+    padding-top: 20px;      /* Padding atas konten dikurangi */
+}
+
+/* Mengatur agar logo footer dan tombol sosmed lebih dekat */
+.footer-logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;    /* Margin bawah logo dikurangi */
+}
+
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;    /* Margin bawah sosmed dikurangi */
+    flex-wrap: wrap;
+}
+
+.social-link {
+    padding: 12px 24px;    /* Sedikit lebih lebar */
+    font-size: 15px;       /* Font sedikit lebih besar agar proporsional dengan logo */
+}
+
+/* ==========================================================================
+   13. MAGICAL FAIRY BACKGROUND EFFECTS (Bintang Jatuh + Debu Peri Berkilau)
+   ========================================================================== */
+/* Wadah Utama Backgroud */
+.fairy-bg-effects {
+    position: absolute; /* Ubah dari fixed ke absolute agar mengikuti panjang halaman */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;       /* Akan menyesuaikan total tinggi konten */
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;   /* Supaya bintang tidak keluar jalur */
+}
+
+/* --- A. EFÈK SINAR AURORA AMBIENT --- */
+.fairy-glow-orb {
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(255,182,193,0.4) 0%, rgba(243,232,255,0) 70%);
+    filter: blur(50px);
+    animation: pulseGlow 8s ease-in-out infinite alternate;
+}
+@keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+    100% { transform: scale(1.2) translate(-5%, 5%); opacity: 0.9; }
+}
+
+/* --- B. ANIMASI BINTANG JATUH --- */
+.shooting-star {
+    position: absolute;
+    top: 0;
+    left: 80%;
+    height: 2px;
+    background: linear-gradient(-45deg, #ffffff, rgba(255, 182, 193, 0));
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1));
+    opacity: 0;
+    transform: rotate(-45deg);
+    animation: fairyStarAnimation 6s ease-in-out infinite;
+}
+.shooting-star::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(255, 107, 166, 0.8);
+}
+/* Variasi Bintang Jatuh */
+.shooting-star:nth-child(2) { top: 10%; left: 90%; width: 100px; animation-delay: 0s; animation-duration: 4s; }
+.shooting-star:nth-child(3) { top: 30%; left: 85%; width: 150px; animation-delay: 2.5s; animation-duration: 5s; }
+.shooting-star:nth-child(4) { top: -5%; left: 70%; width: 80px; animation-delay: 1.2s; animation-duration: 3.5s; }
+.shooting-star:nth-child(5) { top: 50%; left: 95%; width: 120px; animation-delay: 4s; animation-duration: 6s; }
+.shooting-star:nth-child(6) { top: 20%; left: 60%; width: 140px; animation-delay: 5.8s; animation-duration: 4.5s; }
+
+@keyframes fairyStarAnimation {
+    0% { opacity: 0; transform: rotate(-45deg) translateX(0); }
+    10% { opacity: 1; }
+    30% { transform: rotate(-45deg) translateX(-400px); opacity: 0; }
+    100% { opacity: 0; transform: rotate(-45deg) translateX(-400px); }
+}
+
+/* --- C. EFÈK DEBU PERI BERKILAU (FAIRY DUST) --- */
+.fairy-dust {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(255, 182, 193, 0.8);
+    opacity: 0;
+    animation: floatDust infinite ease-in-out;
+}
+/* Mengatur ukuran acak, posisi acak, dan durasi kedip partikel debu */
+.fairy-dust:nth-child(7)  { width: 4px; height: 4px; left: 15%; top: 20%; animation-duration: 6s; animation-delay: 0.5s; }
+.fairy-dust:nth-child(8)  { width: 6px; height: 6px; left: 45%; top: 40%; animation-duration: 8s; animation-delay: 1.5s; }
+.fairy-dust:nth-child(9)  { width: 3px; height: 3px; left: 75%; top: 15%; animation-duration: 5s; animation-delay: 0s; }
+.fairy-dust:nth-child(10) { width: 5px; height: 5px; left: 85%; top: 65%; animation-duration: 7s; animation-delay: 3s; }
+.fairy-dust:nth-child(11) { width: 4px; height: 4px; left: 25%; top: 80%; animation-duration: 9s; animation-delay: 2s; }
+.fairy-dust:nth-child(12) { width: 6px; height: 6px; left: 60%; top: 85%; animation-duration: 6.5s; animation-delay: 1.2s; }
+.fairy-dust:nth-child(13) { width: 3px; height: 3px; left: 10%; top: 55%; animation-duration: 5.5s; animation-delay: 4s; }
+.fairy-dust:nth-child(14) { width: 5px; height: 5px; left: 50%; top: 12%; animation-duration: 7.5s; animation-delay: 0.8s; }
+
+/* Formula Pergerakan & Efek Berkedip Debu Peri */
+@keyframes floatDust {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.7; /* Partikel menyala terang di tengah jalan */
+        transform: translateY(-25px) scale(1.2);
+    }
+    100% {
+        transform: translateY(-50px) scale(0.5);
+        opacity: 0; /* Menghilang perlahan saat naik ke atas */
+    }
+}
+
+/* ==========================================================================
+   FOOTER LOGO ANIMATION
+   ========================================================================== */
+.footer-logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px; /* Memberi jarak agar tidak terlalu menempel dengan tombol */
+}
+
+.footer-logo-small {
+    width: 50px;             /* Ukuran logo kecil */
+    height: 50px;
+    border-radius: 50%;      /* Biar bulat */
+    object-fit: cover;
+    border: 1px solid var(--global-border-color);
+    
+    /* Animasi naik-turun */
+    animation: floatSmall 3s ease-in-out infinite;
+}
+
+@keyframes floatSmall {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); } /* Bergerak naik 8 pixel */
+    100% { transform: translateY(0px); }
+}
+.footer-logo {
+    width: 60px;          /* Ukuran lebih kecil untuk footer */
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid var(--global-border-color);
+    object-fit: cover;
+    /* Efek mengambang sama dengan header tapi durasi lebih pelan */
+    animation: floatMagic 5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   15. CONTACT CARDS (SEJAJAR KANAN-KIRI)
+   ========================================================================== */
+.contact-wrapper {
+    display: flex;             /* Mengaktifkan mode sejajar */
+    flex-direction: row;       /* Mengatur agar bersebelahan (row) */
+    justify-content: center;   /* Posisi di tengah */
+    gap: 15px;                 /* Jarak antara tombol WA dan IG */
+    max-width: 500px;          /* Lebar maksimal agar tidak terlalu lebar */
+    margin: 20px auto;
+}
+
+.contact-card {
+    padding: 15px 20px;
+    text-align: center;
+    border-radius: 12px;
+    border: var(--global-border-width) solid var(--global-border-color);
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    flex: 1;                   /* Membuat kedua card punya lebar yang sama */
+}
+
+/* Biar di HP yang layarnya kecil banget, kalau mau tetap sejajar: */
+@media (max-width: 400px) {
+    .contact-wrapper {
+        gap: 10px;
+    }
+    .social-link {
+        font-size: 12px;       /* Font mengecil sedikit agar tidak terpotong */
+    }
+}

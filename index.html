@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fairy Picked</title>
+    <link rel="icon" type="image/png" href="image/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <img src="image/logo.png" alt="The Fairy Picked Logo" class="logo">
+        <h1>The Fairy Picked ✨</h1>
+        <p>
+        🧚‍♀️ Bringing a little magic from your favorite events straight to your doorstep. <br>
+        Tell us what you need, and your fairy godmother will pick it for you! ✨
+        </p>
+        <div class="hero-buttons">
+            <a href="#form-order" class="btn-order">Isi Form Order ✏️</a>
+            <a href="#syarat-ketentuan" class="btn-snk">Baca Info T&C</a>
+        </div>
+    </header>
+
+    <!-- TERMS -->
+    <section id="syarat-ketentuan" class="terms-section">
+        <div class="terms-card">
+            <h2>🌷 TERMS & CONDITIONS 🌷</h2>
+            <ol>
+                <li>Kirimkan foto, nama barang, atau link produk yang ingin dititipkan.</li>
+                <li>Pembelian dilakukan sesuai ketersediaan stok di lokasi event.</li>
+                <li>Total pembayaran terdiri dari harga barang + fee jastip.</li>
+                <li>Fee jastip mengikuti informasi yang tertera pada postingan event terkait.</li>
+                <li>Barang yang sudah dibeli tidak dapat dibatalkan, ditukar, atau dikembalikan.</li>
+                <li>TheFairyPicked akan berusaha mendapatkan barang sesuai request namun tidak menjamin ketersediaan stok.</li>
+                <li>Pembayaran dilakukan sesuai batas waktu yang diberikan.</li>
+                <li>Setelah barang tiba, pesanan akan dikirim melalui Shopee Checkout.</li>
+                <li>TheFairyPicked akan memastikan barang dikemas dengan baik sebelum pengiriman.</li>
+                <li>Dengan melakukan pemesanan, pelanggan dianggap menyetujui seluruh syarat & ketentuan.</li>
+            </ol>
+            <div class="thanks-box">
+                ✨ Thank you for trusting TheFairyPicked ✨
+            </div>
+        </div>
+    </section>
+<!-- EVENT CALENDAR WITH AUTOMATIC ARCHIVE -->
+<section class="calendar-section" id="jadwal-event">
+    <div class="calendar-card">
+        <h2>📅 Upcoming Fairy Adventures</h2>
+        <p>Yuk cek jadwal event terdekat yang akan kami datangi! Jangan sampai kelewatan jastip barang impianmu, ya. ✨</p>
+        
+        <div class="table-responsive">
+            <table class="event-table">
+                <thead>
+                    <tr>
+                        <th>Tanggal Event</th>
+                        <th>Nama Event / Convention</th>
+                        <th>Lokasi</th>
+                        <th>Status Jastip</th>
+                    </tr>
+                </thead>
+                <!-- BERI ID 'active-events' PADA TBODY INI -->
+                <tbody id="active-events">
+                    <!-- Event 1 -->
+                    <tr data-date="2026-06-21">
+                        <td><strong>20 - 21 Juni 2026</strong></td>
+                        <td>🐱 Kimo Cat Town</td>
+                        <td>Lokasi Event</td>
+                        <td><span class="status-badge open">Open PO</span></td>
+                    </tr>
+                    <!-- Event 2 -->
+                    <tr data-date="2026-06-28">
+                        <td><strong>27 - 28 Juni 2026</strong></td>
+                        <td>🛍️ Semasa_ID</td>
+                        <td>Lokasi Event</td>
+                        <td><span class="status-badge open">Open PO</span></td>
+                    </tr>
+                    <!-- Event 3 -->
+                    <tr data-date="2026-07-05">
+                        <td><strong>04 - 05 Juli 2026</strong></td>
+                        <td>💄 Jakarta x Beauty</td>
+                        <td>JCC Senayan, Jakarta</td>
+                        <td><span class="status-badge upcoming">Upcoming</span></td>
+                    </tr>
+                    <!-- Event 4 -->
+                    <tr data-date="2026-07-05">
+                        <td><strong>04 - 05 Juli 2026</strong></td>
+                        <td>🔴 Biggle Dot</td>
+                        <td>Lokasi Event</td>
+                        <td><span class="status-badge upcoming">Upcoming</span></td>
+                    </tr>
+                    <!-- Event 5 -->
+                    <tr data-date="2026-08-09">
+                        <td><strong>07 - 09 Agustus 2026</strong></td>
+                        <td>✨ At Tomoland</td>
+                        <td>Lokasi Event</td>
+                        <td><span class="status-badge upcoming">Upcoming</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ================= TABEL ARSIP BARU ================= -->
+        <div id="archive-container" style="display: none; margin-top: 40px; border-top: 2px dashed #ffd6e8; padding-top: 30px;">
+            <h3 style="color: #777; margin-bottom: 15px;">📜 Past Fairy Adventures (Arsip Event)</h3>
+            <div class="table-responsive">
+                <table class="event-table" style="opacity: 0.7;">
+                    <thead>
+                        <tr style="background-color: #f5f5f5;">
+                            <th>Tanggal Event</th>
+                            <th>Nama Event / Convention</th>
+                            <th>Lokasi</th>
+                            <th>Status Jastip</th>
+                        </tr>
+                    </thead>
+                    <!-- SCRIPT AKAN MEMINDAHKAN EVENT YANG LEWAT KE SINI -->
+                    <tbody id="archived-events"></tbody>
+                </table>
+            </div>
+        </div>
+        <!-- ==================================================== -->
+
+        <div class="note-box" style="margin-top: 20px;">
+            💡 *Catatan: Slot jastip untuk tiap event terbatas demi menjaga kualitas keamanan barang bawaan peri.*
+        </div>
+    </div>
+</section>
+
+    <!-- FORM ORDER -->
+    <section id="form-order" class="form-section">
+        <h2>1. Data Pemesan</h2>
+        <input type="text" id="nama" placeholder="Nama Lengkap">
+        <input type="text" id="wa" placeholder="Nomor WhatsApp">
+        <input type="text" id="instagram" placeholder="Username Instagram">
+        <textarea id="barang" placeholder="Barang yang ingin dititipkan (nama barang, warna/varian, qty, dll)"></textarea>
+
+        <div class="upload-container">
+            <label for="fotoBarang" class="upload-btn">📎 Tambahkan Foto Barang</label>
+            <input type="file" id="fotoBarang" accept="image/*" hidden>
+        </div>
+
+        <div id="previewContainer">
+            <img id="previewImage" alt="Preview Foto Barang">
+        </div>
+    </section>
+        
+    <!-- KATEGORI PRODUK -->
+    <section class="product-section">
+        <h2>📦 Pilih Kategori Barang</h2>
+        <div class="products">
+            <!-- Small Item -->
+            <div class="card">
+                <h3>🧸 Small Item</h3>
+                <p>Sticker, photocard, postcard, keychain, pin, gantungan kunci, dan barang kecil lainnya.</p>
+                <p class="price">💰 Fee Jastip Rp2.000</p>
+                <button class="select-btn" onclick="addItem('Small Item', 2000)">Pilih</button>
+            </div>
+
+            <!-- Medium Item -->
+            <div class="card">
+                <h3>🎀 Medium Item</h3>
+                <p>Notebook, pouch, tumbler kecil, standing acrylic, dan barang berukuran sedang.</p>
+                <p class="price">💰 Fee Jastip Rp5.000</p>
+                <button class="select-btn" onclick="addItem('Medium Item', 5000)">Pilih</button>
+            </div>
+
+            <!-- Large Item -->
+            <div class="card">
+                <h3>🛍️ Large Item</h3>
+                <p>Tas, hoodie, blanket, album besar, dan barang berukuran besar lainnya.</p>
+                <p class="price">💰 Fee Jastip Rp7.000</p>
+                <button class="select-btn" onclick="addItem('Large Item', 7000)">Pilih</button>
+            </div>
+
+            <!-- Fragile Item -->
+            <div class="card">
+                <h3>⚠️ Fragile Item</h3>
+                <p>Keramik, kaca, frame, dan barang yang mudah pecah atau rusak.</p>
+                <p class="price">💰 Fee Jastip Rp10.000</p>
+                <button class="select-btn" onclick="addItem('Fragile Item', 10000)">Pilih</button>
+            </div>
+
+            <!-- Custom Item -->
+            <div class="card">
+                <h3>✨ Custom Item</h3>
+                <p>Untuk barang yang tidak termasuk kategori di atas atau memerlukan pengecekan terlebih dahulu.</p>
+                <p class="price">💰 Fee Jastip Rp8.000</p>
+                <button class="select-btn" onclick="addItem('Custom Item', 8000)">Pilih</button>
+            </div>
+
+            <!-- Pick-Up Item -->
+            <div class="card">
+                <h3>🚚 Pick-Up Item</h3>
+                <p>Untuk pengambilan pesanan yang sudah dibayar sebelumnya kepada tenant. Kami hanya membantu mengambil dan mengirimkan pesananmu.</p>
+                <p class="price">💰 Fee Jastip Rp4.000</p>
+                <button class="select-btn" onclick="addItem('Pick-Up Item', 4000)">Pilih</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CART -->
+    <section class="cart-section">
+        <h2>🛒 Keranjang Belanja</h2>
+        <div id="cartItems">
+            <p>Belum ada item dipilih.</p>
+        </div>
+        <div class="cart-summary">
+           <!-- Mengubah label agar mencantumkan total gabungan secara jelas -->
+        <h3>Total Yang Harus Dibayar: <span id="total">Rp0</span></h3>
+    </div>
+    <button class="checkout-btn" onclick="showPayment()">Checkout</button>
+</section>
+
+<!-- MODAL INPUT HARGA BARANG (DI TENGAH LAYAR) -->
+<section id="priceModal" class="payment-modal" style="display: none;">
+    <div class="payment-popup" style="max-width: 400px; text-align: center; padding: 25px;">
+        <h3 style="color: var(--pink-primary); margin-bottom: 10px;">💰 Perkiraan Harga Barang</h3>
+        <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+            Masukkan perkiraan harga untuk kategori:<br>
+            <strong id="modalCategoryName" style="color: #444;">-</strong>
+        </p>
+        
+        <!-- Input Nominal -->
+        <div style="margin-bottom: 20px;">
+            <input type="text" id="inputHargaBarang" placeholder="Contoh: 50000" 
+                   style="width: 100%; padding: 10px; border: 1px solid #ffb6d4; border-radius: 8px; text-align: center; font-size: 16px;">
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div style="display: flex; gap: 10px;">
+            <button onclick="closePriceModal()" style="flex: 1; background: #f2f4f4; color: #777; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">Batal</button>
+            <button onclick="submitItemToCart()" style="flex: 2; background: var(--pink-primary); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold;">Masukkan Keranjang 🛒</button>
+        </div>
+    </div>
+</section>
+
+    <!-- MODAL PEMBAYARAN -->
+<section id="paymentModal" class="payment-modal">
+    <div class="payment-popup">
+        <!-- Tombol Batal berupa ikon X di pojok kanan atas -->
+        <button class="close-popup-btn" onclick="closePayment()">&times;</button>
+
+        <h2>Pembayaran QRIS</h2>
+        <p>Silakan scan QRIS berikut untuk menyelesaikan pembayaran.</p>
+        
+        <img src="image/qris.png" alt="QRIS The Fairy Picked" class="payment-qris">
+
+        <div style="margin-top: -10px; margin-bottom: 20px;">
+            <a href="image/qris.png" download="QRIS_TheFairyPicked.png" class="download-qris-btn">
+                📥 Download Gambar QRIS
+            </a>
+        </div>
+
+        <div class="payment-total">
+            Total Pembayaran
+            <span id="paymentAmount">Rp0</span>
+        </div>
+
+        <!-- Fitur Unggah Bukti Transfer -->
+        <div class="upload-container" style="margin-bottom: 20px;">
+            <label for="buktiTransfer" class="upload-btn">
+                📸 Unggah Bukti Transfer
+            </label>
+            <input type="file" id="buktiTransfer" accept="image/*" hidden>
+            <div id="previewTransferContainer" style="margin-top: 10px;">
+                <img id="previewTransfer" alt="Preview Bukti Transfer" style="display:none; max-width:150px; margin:auto; border-radius:10px; border:1px solid #ffd6e8;">
+            </div>
+        </div>
+
+        <button class="confirm-payment-btn" onclick="confirmPayment()">
+            Saya Sudah Bayar
+        </button>
+    </div>
+</section>
+
+<!-- MODAL INVOICE (NOTA OTOMATIS) -->
+<section id="invoiceModal" class="payment-modal">
+    <div class="payment-popup" style="max-width: 500px; text-align: left; padding: 30px;">
+        <button class="close-popup-btn" onclick="closeInvoice()">X</button>
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h2 style="margin-bottom: 5px; color: var(--pink-primary);">🧾 INVOICE JASTIP</h2>
+            <p style="font-size: 13px; color: #777;">The Fairy Picked ✨</p>
+        </div>
+
+        <div style="border-bottom: 1px dashed #ffd6e8; padding-bottom: 15px; margin-bottom: 15px; font-size: 14px; line-height: 1.6;">
+            <strong>Data Pemesan:</strong><br>
+            Nama: <span id="invNama">-</span><br>
+            WhatsApp: <span id="invWa">-</span><br>
+            Instagram: <span id="invIg">-</span>
+        </div>
+
+        <div style="border-bottom: 1px dashed #ffd6e8; padding-bottom: 15px; margin-bottom: 15px; font-size: 14px; line-height: 1.6;">
+            <strong>Detail Titipan Barang:</strong><br>
+            <p id="invBarang" style="white-space: pre-line; margin: 5px 0 0 0; color: #555; background: #fff5f8; padding: 10px; border-radius: 8px;"></p>
+        </div>
+
+        <div style="border-bottom: 1px dashed #ffd6e8; padding-bottom: 15px; margin-bottom: 15px; font-size: 14px;">
+            <strong>Kategori & Fee Jastip:</strong>
+            <div id="invListKategori" style="margin-top: 5px;"></div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; background: #fff0f5; padding: 12px; border-radius: 12px;">
+            <div>
+                <span style="font-size: 13px; color: #666;">Status Pembayaran:</span><br>
+                <strong style="color: #2ecc71; font-size: 14px;">🟢 LUNAS (Diproses)</strong>
+            </div>
+            <div style="text-align: right;">
+                <span style="font-size: 13px; color: #666;">Total Fee:</span><br>
+                <strong id="invTotal" style="font-size: 18px; color: var(--pink-primary);">Rp0</strong>
+            </div>
+        </div>
+
+        <button class="confirm-payment-btn" id="btnKirimWA" style="width: 100%;">
+            💬 Kirim & Konfirmasi via Chat WhatsApp
+        </button>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     KUMPULAN BINTANG JATUH (FAIRY BACKGROUND EFFECTS)
+     ========================================================================== -->
+<div class="fairy-stars-container">
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+</div>
+
+<!-- ==========================================================================
+     12. FOOTER SECTION
+     ========================================================================== -->
+<footer class="main-footer">
+    <div class="footer-content">
+        <!-- Logo Kecil yang bergerak -->
+        <div class="footer-logo-container">
+            <img src="image/logo.png" alt="Logo" class="footer-logo-small">
+        </div>
+
+        <!-- Contact Cards (Satu-satunya sumber kontak) -->
+        <div class="contact-wrapper">
+            <div class="contact-card">
+                <a href="https://wa.me/6285172317702" target="_blank" class="social-link">💬 WhatsApp Admin</a>
+            </div>
+            <div class="contact-card">
+                <a href="https://instagram.com/thefairypicked" target="_blank" class="social-link">📸 Instagram</a>
+            </div>
+        </div>
+
+        <!-- Kredit dan Copyright tetap di bawah -->
+        <p class="footer-credits">
+            Made with 🌸 by <strong>The Fairy Picked</strong>
+        </p>
+        <p class="footer-copyright">
+            &copy; 2026 The Fairy Picked. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+<!-- Script JavaScript (pastikan lokasinya benar) -->
+    <script src="java/java.js"></script>
+
+</body>
+</html>
